@@ -34,6 +34,7 @@ Open work for the OctoPrint sand table plugin. Ask Claude "what's left?" and it 
   - [x] Strange Attractor
   - [ ] Concentric Morph (awaiting a test on the table)
 - [x] "Fill the table" option: paths are always clamped to the table; a "Fill the table" checkbox scales the path uniformly to the table width (overflow is clamped onto the perimeter) and a "Stretch" sub-option scales x/y independently. (Implemented in `src/js/fitToTable.js`; needs a look on the real table)
+- [ ] Image pattern: upload a picture and draw it as one continuous line with outlines + tonal shading (plan in [docs/image-pattern-plan.md](docs/image-pattern-plan.md)); later: image URL, describe-it via an AI image service
 - [ ] Sidebar "print me something" button that generates a pattern and starts a print
 - [ ] Random / composed pattern generator (randomize pattern parameters within valid ranges, compose several patterns, stay on the table)
 - [ ] New generative algorithms (flow fields, attractors, etc.), possibly AI-assisted

@@ -1,5 +1,5 @@
 <iframe
-  src="{{ url_for('plugin.sandtable.static', filename='app/index.html') }}"
+  src="{{ url_for('plugin.sandtable.static', filename='app/index.html') }}?table_x={{ plugin_sandtable_table_x }}&amp;table_y={{ plugin_sandtable_table_y }}&amp;ball={{ plugin_sandtable_ball_diameter }}&amp;speed={{ plugin_sandtable_motor_speed }}"
   scrolling="no"
   style="width: 100%; height: 900px; border: 0; display: block;"
   title="Sand Table Pattern Maker"></iframe>

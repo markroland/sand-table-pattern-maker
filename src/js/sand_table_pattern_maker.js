@@ -151,11 +151,18 @@ new p5((sketch) => {
       .parent('#plotter-fill');
     // Filling makes no sense for free drawing: show it unchecked and disabled
     // (the saved preference is left alone and returns for other patterns)
+    // Patterns that already span the table edge to edge (they set `fillsTable`)
+    // have nothing to fill: the checkboxes are hidden and unchecked for them,
+    // and the saved preference returns for the other patterns.
     updateFillControls = () => {
+      const selected = Patterns[pattern_select.value()];
+      const fillsTable = !!(selected && selected.fillsTable);
       const freeDraw = pattern_select.value() === 'draw';
-      fill_checkbox.checked(freeDraw ? false : localStorage.getItem('fill') === 'true');
+      fill_checkbox.checked(freeDraw || fillsTable ? false : localStorage.getItem('fill') === 'true');
       fill_checkbox.elt.querySelector('input').disabled = freeDraw;
       stretch_checkbox.elt.querySelector('input').disabled = freeDraw || !fill_checkbox.checked();
+      fill_checkbox.elt.style.display = fillsTable ? 'none' : '';
+      stretch_checkbox.elt.style.display = fillsTable ? 'none' : '';
     };
     fill_checkbox.changed(() => {
       localStorage.setItem('fill', fill_checkbox.checked());
@@ -425,9 +432,11 @@ new p5((sketch) => {
         .attribute('name', key)
         .attribute('checkbox', null)
         .parent(control.div);
-        if (val.input.params[2] == 1) {
-          control.input.attribute('checked', 'checked');
-        } else if (val.value) {
+        // A saved value wins; otherwise the pattern's default (params[2])
+        const checked = (val.value === null || val.value === undefined)
+          ? val.input.params[2] == 1
+          : val.value;
+        if (checked) {
           control.input.attribute('checked', 'checked');
         }
       } else if (val.input.type == "createInput") {
@@ -1407,7 +1416,15 @@ function loadPatternConfig(selected_pattern)
 {
   var loaded_state = JSON.parse(localStorage.getItem("v" + app_version + "_" + selected_pattern));
   if (loaded_state) {
-    Patterns[selected_pattern].config = loaded_state;
+    // Restore only the saved values. The control definitions (slider ranges,
+    // which depend on the table and ball size) always come from the pattern,
+    // and controls that no longer exist are ignored.
+    const config = Patterns[selected_pattern].config;
+    for (const key of Object.keys(config)) {
+      if (loaded_state[key] && typeof loaded_state[key] === 'object' && 'value' in loaded_state[key]) {
+        config[key].value = loaded_state[key].value;
+      }
+    }
   }
 }
 

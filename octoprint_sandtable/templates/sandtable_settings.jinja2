@@ -1,0 +1,53 @@
+<form class="form-horizontal" onsubmit="return false;">
+  <h4>Sand table</h4>
+  <p class="muted">
+    Used by the pattern maker for the preview, the bounds check and the pattern controls.
+    Reload the OctoPrint page after saving for changes to take effect.
+  </p>
+
+  <div class="control-group">
+    <label class="control-label" for="sandtable-table-x">Table width (X)</label>
+    <div class="controls">
+      <div class="input-append">
+        <input type="number" id="sandtable-table-x" min="1" step="1" class="input-mini"
+               data-bind="value: settings.plugins.sandtable.table_x">
+        <span class="add-on">mm</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="control-group">
+    <label class="control-label" for="sandtable-table-y">Table depth (Y)</label>
+    <div class="controls">
+      <div class="input-append">
+        <input type="number" id="sandtable-table-y" min="1" step="1" class="input-mini"
+               data-bind="value: settings.plugins.sandtable.table_y">
+        <span class="add-on">mm</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="control-group">
+    <label class="control-label" for="sandtable-ball">Ball diameter</label>
+    <div class="controls">
+      <div class="input-append">
+        <input type="number" id="sandtable-ball" min="0.5" step="0.5" class="input-mini"
+               data-bind="value: settings.plugins.sandtable.ball_diameter">
+        <span class="add-on">mm</span>
+      </div>
+      <span class="help-block">Patterns keep their tracks about this far apart.</span>
+    </div>
+  </div>
+
+  <div class="control-group">
+    <label class="control-label" for="sandtable-speed">Feed rate</label>
+    <div class="controls">
+      <div class="input-append">
+        <input type="number" id="sandtable-speed" min="1" step="100" class="input-mini"
+               data-bind="value: settings.plugins.sandtable.motor_speed">
+        <span class="add-on">mm/min</span>
+      </div>
+      <span class="help-block">Written into the G-code (<code>G1 F...</code>) and used for the time estimate.</span>
+    </div>
+  </div>
+</form>
